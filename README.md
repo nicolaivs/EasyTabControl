@@ -78,3 +78,7 @@ There is no build step. The extension is plain HTML, CSS and JavaScript.
 ## Contributing
 
 Issues and pull requests are welcome. To test a change, edit the files and click the reload button for Easy Tab Control on `chrome://extensions`.
+
+## License
+
+Released under the [MIT License](LICENSE).
