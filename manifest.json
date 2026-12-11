@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Easy Tab Control",
+    "version": "1.4.0",
+    "description": "Control new tab placement without access to browsing data.",
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Easy Tab Control"
+    },
+    "options_page": "options.html",
+    "commands": {
+        "new-tab-next": {
+            "description": "Open primary new tab"
+        },
+        "new-tab-at-end": {
+            "suggested_key": {
+                "default": "Ctrl+Y"
+            },
+            "description": "Open alternative new tab"
+        }
+    }
+}

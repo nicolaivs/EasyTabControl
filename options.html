@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Easy Tab Control - Settings</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+            --accent: #2864dc;
+            --border: #8884;
+            --surface: #8881;
+            --success: #27945c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            letter-spacing: -0.8px;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .muted {
+            opacity: 0.7;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        kbd {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--accent);
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .privacy {
+            border-left: 3px solid var(--success);
+            padding-left: 18px;
+            margin: 28px 0;
+        }
+
+        #status {
+            text-align: center;
+            min-height: 24px;
+            font-size: 13px;
+            color: var(--success);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Easy Tab Control</h1>
+    <p class="muted">
+        Version <span id="version"></span> &middot; Settings
+    </p>
+
+    <section class="card">
+        <div class="heading">
+            <h2>Primary shortcut</h2>
+            <kbd id="primaryShortcut">...</kbd>
+        </div>
+
+        <label>
+            <input type="radio"
+                   name="defaultPosition"
+                   value="next">
+            Next to active tab
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="defaultPosition"
+                   value="end">
+            At the end of the tab bar
+        </label>
+    </section>
+
+    <section class="card">
+        <div class="heading">
+            <h2>Secondary shortcut</h2>
+            <kbd id="secondaryShortcut">...</kbd>
+        </div>
+
+        <label>
+            <input type="radio"
+                   name="alternatePosition"
+                   value="next">
+            Next to active tab
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="alternatePosition"
+                   value="end">
+            At the end of the tab bar
+        </label>
+    </section>
+
+    <section class="card">
+        <h2>New tab (+) button</h2>
+        <p class="muted">
+            Uses Chrome's default new tab behavior.
+            Easy Tab Control does not modify this button.
+        </p>
+    </section>
+
+    <button id="shortcuts" class="primary">
+        Configure keyboard shortcuts
+    </button>
+
+    <button id="reset">
+        Restore default positions
+    </button>
+
+    <button id="setup">
+        Run setup again
+    </button>
+
+    <p id="status" aria-live="polite"></p>
+
+    <p class="muted" style="text-align: center">
+        Settings are saved automatically.
+    </p>
+
+    <section class="privacy">
+        <h2>Privacy by design</h2>
+        <p>
+            No browsing history access.<br>
+            No website content access.<br>
+            No analytics or tracking.<br>
+            No external connections.
+        </p>
+    </section>
+
+    <footer>
+        Easy Tab Control &middot; by Easyday
+    </footer>
+
+    <script src="options.js"></script>
+</body>
+</html>

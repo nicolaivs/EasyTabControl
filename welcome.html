@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Welcome to Easy Tab Control</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+            --accent: #2864dc;
+            --border: #8884;
+            --surface: #8881;
+            --muted: #888;
+            --success: #27945c;
+            --warning: #c58b22;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            letter-spacing: -0.8px;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .muted {
+            opacity: 0.7;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .badge.assigned {
+            color: var(--success);
+        }
+
+        kbd {
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 14px 0 4px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button.primary {
+            color: white;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .privacy {
+            border-left: 3px solid var(--success);
+            padding-left: 18px;
+            margin: 28px 0;
+        }
+
+        .confirmation {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 24px 0;
+            cursor: pointer;
+        }
+
+        .confirmation input {
+            margin-top: 6px;
+        }
+
+        #status {
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to Easy Tab Control</h1>
+    <p class="muted">
+        Your tabs. Your shortcuts. Your privacy.
+    </p>
+
+    <p>
+        Configure your keyboard shortcuts to get started.
+        You can change them at any time.
+    </p>
+
+    <section class="card">
+        <div class="heading">
+            <h2>Primary shortcut</h2>
+            <span id="primaryStatus" class="badge">
+                Checking...
+            </span>
+        </div>
+
+        <kbd id="primaryShortcut">Ctrl+T</kbd>
+
+        <p id="primaryDescription">
+			Open a new tab next to the active tab.
+		</p>
+
+        <small class="muted">
+            Recommended: Ctrl+T.
+            Chrome requires you to assign this manually.
+        </small>
+    </section>
+
+    <section class="card">
+        <div class="heading">
+            <h2>Secondary shortcut</h2>
+            <span id="secondaryStatus" class="badge">
+                Checking...
+            </span>
+        </div>
+
+        <kbd id="secondaryShortcut">Ctrl+Y</kbd>
+
+        <p id="secondaryDescription">
+			Open a new tab at the end of the tab bar.
+		</p>
+
+        <small class="muted">
+            Recommended: Ctrl+Y.
+            This may replace the usual Redo shortcut.
+        </small>
+    </section>
+
+    <button id="configure">
+        Configure keyboard shortcuts
+    </button>
+
+    <p class="muted">
+        After assigning your shortcuts, return to this page.
+        Your configuration will be detected automatically.
+    </p>
+
+    <section class="card">
+        <h2>New tab (+) button</h2>
+        <p>
+            The plus button remains unchanged and uses
+            Chrome's normal new tab behavior.
+        </p>
+    </section>
+
+    <section class="privacy">
+        <h2>Privacy by design</h2>
+        <p>
+            No browsing history access.<br>
+            No website content access.<br>
+            No analytics or tracking.<br>
+            No external connections.
+        </p>
+    </section>
+
+    <label class="confirmation">
+        <input type="checkbox" id="confirm">
+        <span>
+            I have reviewed my keyboard shortcuts and
+            accept that they may replace existing
+            browser shortcuts.
+        </span>
+    </label>
+
+    <button id="complete" class="primary" disabled>
+        Complete setup
+    </button>
+
+    <p id="status" class="muted" aria-live="polite">
+        Assign both keyboard shortcuts to continue.
+    </p>
+
+    <footer>
+        Easy Tab Control &middot; by Easyday
+    </footer>
+
+    <script src="welcome.js"></script>
+</body>
+</html>
